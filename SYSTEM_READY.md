@@ -3,8 +3,8 @@
 ## 🎉 Twilio Configuration Complete
 
 ### Credentials
-- **Account SID:** ACd8dae1019fb53b9f509be3d51f153b88
-- **Auth Token:** bfcb3e0fcb856b9ebcae88b86718f6a7
+- **Account SID:**  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+- **Auth Token:**  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 - **Phone Number:** +18596596053
 - **Status:** ✅ ALL CONFIGURED
 

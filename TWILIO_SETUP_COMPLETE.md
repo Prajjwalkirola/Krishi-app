@@ -1,8 +1,8 @@
 # ✅ Twilio Configuration Complete
 
 ## Credentials Added
-- **Account SID:** ACd8dae1019fb53b9f509be3d51f153b88
-- **Auth Token:** bfcb3e0fcb856b9ebcae88b86718f6a7
+- **Account SID:** xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+- **Auth Token:**  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 - **Status:** ✅ Configured in application.yml
 
 ## Next Steps
