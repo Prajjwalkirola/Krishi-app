@@ -1,0 +1,121 @@
+services:
+  # =========================
+  # EUREKA SERVER
+  # =========================
+  eureka-server:
+    container_name: krishi-eureka-server
+    build:
+      context: ../eureka-server
+      dockerfile: Dockerfile
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_CLOUD_COMPATIBILITY_VERIFIER_ENABLED=false
+    restart: always
+
+  # =========================
+  # ML SERVICE (FastAPI)
+  # =========================
+  ml-service:
+    container_name: krishi-ml-service
+    build:
+      context: ../ml_service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../ml_service:/app
+      - ../models:/models
+    environment:
+      - MODEL_PATH=/models
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - AI_API_KEY=${AI_API_KEY:-}
+      - DATA_GOV_IN_API_KEY=${DATA_GOV_IN_API_KEY:-}
+      - DATA_GOV_API_KEY=${DATA_GOV_API_KEY:-}
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY:-}
+      - WEATHER_API_KEY=${WEATHER_API_KEY:-}
+    restart: always
+
+  # =========================
+  # BACKEND JAVA INSTANCES (SPRING BOOT)
+  # =========================
+  backend-java-1:
+    container_name: krishi-backend-java-1
+    build:
+      context: ../backend-java
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
+      - ml-service
+      - postgres
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/krishi_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=12345
+      - ML_SERVICE_URL=http://ml-service:8000
+    restart: always
+
+  backend-java-2:
+    container_name: krishi-backend-java-2
+    build:
+      context: ../backend-java
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8081"
+    depends_on:
+      - eureka-server
+      - ml-service
+      - postgres
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/krishi_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=12345
+      - ML_SERVICE_URL=http://ml-service:8000
+    restart: always
+
+  # =========================
+  # GATEWAY
+  # =========================
+  gateway:
+    container_name: krishi-gateway
+    build:
+      context: ../backend-java
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8081"
+    depends_on:
+      - eureka-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=gateway
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/krishi_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=12345
+      - ML_SERVICE_URL=http://ml-service:8000
+    restart: always
+
+  # =========================
+  # POSTGRES DATABASE
+  # =========================
+  postgres:
+    image: postgres:15-alpine
+    container_name: krishi-postgres
+    environment:
+      POSTGRES_DB: krishi_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    # volumes:
+    #   - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:

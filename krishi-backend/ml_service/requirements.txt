@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+numpy
+pandas
+scikit-learn
+joblib
+xgboost
+prophet
+tensorflow
+opencv-python-headless
+requests
+openai

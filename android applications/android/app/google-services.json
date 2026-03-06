@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "307836087920",
+    "project_id": "krishi-app-475fa",
+    "storage_bucket": "krishi-app-475fa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:307836087920:android:26bbf15c62dc3d24de8eb5",
+        "android_client_info": {
+          "package_name": "com.example.krishi_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "307836087920-kkja3uuip498qd10jj6vk2rt88lomh7a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCraIIBzI1OhK0DRQfDwi_e6fo_Dgaa7RY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "307836087920-kkja3uuip498qd10jj6vk2rt88lomh7a.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

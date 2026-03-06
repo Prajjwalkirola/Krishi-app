@@ -1,0 +1,55 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/krishi_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    
+  h2:
+    console:
+      enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql: trace
+
+ml-service:
+  url: "http://localhost:8000"
+
+weather:
+  api:
+    key: "${WEATHER_API_KEY:test-key-12345}"
+    base-url: "https://api.openweathermap.org/data/2.5"
+
+google:
+  speech:
+    api-key: "${GOOGLE_SPEECH_API_KEY:}"
+  tts:
+    api-key: "${GOOGLE_TTS_API_KEY:}"
+
+ai:
+  service:
+    api-key: "${AI_API_KEY:}"
+    model: "gemini-pro"
+
+app:
+  base-url: "http://localhost:8081"

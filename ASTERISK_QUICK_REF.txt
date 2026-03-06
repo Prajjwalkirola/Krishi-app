@@ -1,0 +1,45 @@
+╔════════════════════════════════════════════════════════════╗
+║           KRISHI ASTERISK - QUICK REFERENCE                ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  🔐 SIP CREDENTIALS                                        ║
+║  ─────────────────────────────────────────────────────     ║
+║  Username:  krishi-user                                    ║
+║  Password:  krishi123                                      ║
+║  Domain:    localhost (or your machine IP)                 ║
+║  Port:      5060                                           ║
+║  Transport: UDP                                            ║
+║                                                            ║
+║  📞 ZOIPER SETUP                                           ║
+║  ─────────────────────────────────────────────────────     ║
+║  1. Add Account → SIP                                      ║
+║  2. Enter credentials above                                ║
+║  3. Save and wait for "Registered" (green)                 ║
+║  4. Dial: s                                                ║
+║                                                            ║
+║  🎯 IVR MENU                                               ║
+║  ─────────────────────────────────────────────────────     ║
+║  Press 1: Weather Information                              ║
+║  Press 2: Crop Advice                                      ║
+║  Press 3: Disease Help                                     ║
+║  Press 4: AI Advisor                                       ║
+║  Press 9: Repeat Menu                                      ║
+║                                                            ║
+║  🔧 COMMANDS                                               ║
+║  ─────────────────────────────────────────────────────     ║
+║  Rebuild:  REBUILD_ASTERISK.bat                            ║
+║  Start:    docker-compose -f docker-compose-asterisk.yml   ║
+║             up -d                                          ║
+║  Stop:     docker stop krishi-asterisk                     ║
+║  Logs:     docker logs krishi-asterisk -f                  ║
+║  Status:   docker ps | findstr krishi-asterisk             ║
+║                                                            ║
+║  🌐 PORTS                                                  ║
+║  ─────────────────────────────────────────────────────     ║
+║  SIP:  5060 (TCP/UDP)                                      ║
+║  HTTP: 8088                                                ║
+║  RTP:  10000-10099 (UDP)                                   ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+Save this file for quick reference!

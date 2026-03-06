@@ -1,0 +1,16 @@
+requests>=2.32.0
+gTTS>=2.5.4
+SpeechRecognition>=3.10.4
+python-dotenv>=1.0.1
+PyAudio>=0.2.14
+
+# Install one audio backend for microphone input:
+# Windows (recommended): pip install pipwin && pipwin install pyaudio
+# Linux: sudo apt-get install portaudio19-dev && pip install pyaudio
+
+# Optional for offline STT:
+# faster-whisper>=1.1.0
+
+# Optional for dataset-based custom voice cloning (female/male refs).
+# Requires Python 3.9-3.11:
+# TTS>=0.22.0

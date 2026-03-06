@@ -1,0 +1,199 @@
+{
+  "info": {
+    "_postman_id": "f7ad8d73-8b63-4f61-a8aa-03d556f3a2a1",
+    "name": "Krishi AI Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end API checks for ML vision, disease detection, farmer voice, and backend persistence."
+  },
+  "variable": [
+    {
+      "key": "ml_base",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "backend_base",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "sample_image_base64",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "ML - Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{ml_base}}/health",
+          "host": [
+            "{{ml_base}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ML - Model Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{ml_base}}/pipeline/health/models",
+          "host": [
+            "{{ml_base}}"
+          ],
+          "path": [
+            "pipeline",
+            "health",
+            "models"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ML - Vision Analyze Frame",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_data\": \"{{sample_image_base64}}\",\n  \"session_id\": \"farmer-call-1\",\n  \"frame_index\": 1\n}"
+        },
+        "url": {
+          "raw": "{{ml_base}}/vision/analyze-frame",
+          "host": [
+            "{{ml_base}}"
+          ],
+          "path": [
+            "vision",
+            "analyze-frame"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ML - Disease Detect",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_data\": \"{{sample_image_base64}}\",\n  \"crop_type\": \"rice\"\n}"
+        },
+        "url": {
+          "raw": "{{ml_base}}/disease/detect",
+          "host": [
+            "{{ml_base}}"
+          ],
+          "path": [
+            "disease",
+            "detect"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ML - Farmer Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Aaj mausam aur barish ka forecast batao\",\n  \"language\": \"hi\",\n  \"caller_number\": \"+919876543210\",\n  \"farmer_context\": {\n    \"location\": \"Delhi\",\n    \"crop_type\": \"wheat\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{ml_base}}/farmer-query",
+          "host": [
+            "{{ml_base}}"
+          ],
+          "path": [
+            "farmer-query"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Backend - Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{backend_base}}/api/health",
+          "host": [
+            "{{backend_base}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Backend - Save Disease Result",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"disease_name\": \"Healthy\",\n  \"confidence\": 0.94,\n  \"severity\": \"none\",\n  \"treatment_recommendations\": [\"No action needed\"],\n  \"preventive_measures\": [\"Monitor weekly\"],\n  \"ai_advice\": \"Crop looks healthy\"\n}"
+        },
+        "url": {
+          "raw": "{{backend_base}}/api/disease/save",
+          "host": [
+            "{{backend_base}}"
+          ],
+          "path": [
+            "api",
+            "disease",
+            "save"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Backend - Recent Calls",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{backend_base}}/api/calls/recent?limit=10",
+          "host": [
+            "{{backend_base}}"
+          ],
+          "path": [
+            "api",
+            "calls",
+            "recent"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@echo off
+echo Starting Krishi Backend (Direct Mode)...
+cd krishi-backend\backend-java
+start "Krishi Backend" cmd /k "mvnw.cmd spring-boot:run -DskipTests"
+echo Backend starting on port 8081...
+echo Wait 30 seconds then test: curl http://localhost:8081/api/health

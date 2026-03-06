@@ -1,0 +1,2 @@
+{"timestamp": "2026-03-05T21:59:04", "event": "call_start", "call_id": "20260305_215904_+911234567890", "caller_number": "+911234567890"}
+{"timestamp": "2026-03-05T21:59:04", "event": "test_event", "call_id": "20260305_215904_+911234567890", "detail": "smoke"}
